@@ -1,0 +1,378 @@
+@use '../abstracts/variables' as *;
+
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  border-bottom: 1px solid #eef0f4;
+  background: rgba(255, 255, 255, 0.96);
+  box-shadow: 0 8px 30px rgba(16, 24, 32, 0.04);
+  backdrop-filter: blur(18px);
+  padding: 0 20px;
+
+  &__top {
+    border-bottom: 1px solid #f0f1f4;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 15px 0;
+  }
+  &__bottom {
+    position: relative;
+    display: flex;
+    align-items: center;
+    padding: 15px 0;
+    gap: 30px;
+  }
+
+  &__logo {
+    display: inline-grid;
+    gap: 2px;
+    justify-self: start;
+    color: #6d4bb4;
+    line-height: 1;
+    img{
+      width: 100px;
+    }
+  }
+
+  &__search {
+    position: relative;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 150px 52px;
+    align-items: center;
+    width: min(560px, 100%);
+    height: 42px;
+    border: 1px solid #eef0f4;
+    border-radius: 2px;
+    background: #ffffff;
+    box-shadow: 0 12px 30px rgba(16, 24, 32, 0.03);
+  }
+
+  &__search input,
+  &__search select {
+    width: 100%;
+    height: 100%;
+    border: 0;
+    background: transparent;
+    color: #6b7280;
+    outline: 0;
+    padding: 0 18px;
+  }
+
+  &__search input {
+    border-right: 1px solid #f0f1f4;
+  }
+
+  &__search select {
+    color: #9ca3af;
+    font-size: 13px;
+  }
+
+  &__search button {
+    display: grid;
+    place-items: center;
+    height: 100%;
+    border: 0;
+    background: transparent;
+    color: #111827;
+    cursor: pointer;
+  }
+
+  &__search-panel {
+    position: absolute;
+    top: calc(100% + 4px);
+    left: 0;
+    z-index: 40;
+    width: 100%;
+    max-height: 520px;
+    overflow-y: auto;
+    border: 1px solid #eef0f4;
+    background: #ffffff;
+    box-shadow: 0 22px 60px rgba(16, 24, 32, 0.12);
+    padding: 22px;
+  }
+
+  &__search-results {
+    display: grid;
+    gap: 18px;
+
+    a {
+      display: grid;
+      grid-template-columns: 92px minmax(0, 1fr);
+      gap: 18px;
+      color: #111827;
+    }
+
+    img,
+    a > span {
+      width: 92px;
+      height: 92px;
+      background: #f3f4f6;
+      object-fit: cover;
+    }
+
+    strong,
+    small,
+    b {
+      display: block;
+    }
+
+    strong {
+      margin-bottom: 5px;
+      font-size: 16px;
+      font-weight: 500;
+      line-height: 1.35;
+    }
+
+    small {
+      margin-bottom: 6px;
+      color: #9ca3af;
+      font-size: 13px;
+    }
+
+    b {
+      font-size: 18px;
+      font-weight: 500;
+    }
+  }
+
+  &__search-empty {
+    margin: 0;
+    color: #9ca3af;
+    font-size: 15px;
+  }
+
+  &__search-skeleton {
+    display: grid;
+    gap: 24px;
+
+    article {
+      display: grid;
+      grid-template-columns: 108px minmax(0, 1fr);
+      gap: 24px;
+      align-items: center;
+    }
+
+    span,
+    b,
+    small {
+      display: block;
+      background: linear-gradient(90deg, #f3f4f6 25%, #ffffff 50%, #f3f4f6 75%);
+      background-size: 200% 100%;
+      animation: header-skeleton 1.2s ease-in-out infinite;
+    }
+
+    span {
+      width: 108px;
+      height: 120px;
+    }
+
+    b {
+      width: min(440px, 100%);
+      height: 24px;
+      margin-bottom: 12px;
+    }
+
+    small {
+      width: min(280px, 70%);
+      height: 24px;
+    }
+  }
+
+  &__search svg,
+  &__icon-link svg,
+  &__category-button svg {
+    width: 22px;
+    height: 22px;
+    fill: currentColor;
+  }
+
+  &__nav,
+  &__actions {
+    display: flex;
+    align-items: center;
+  }
+
+  &__nav {
+    gap: 34px;
+    color: #111827;
+    font-size: 13px;
+    font-weight: 500;
+    text-transform: uppercase;
+    white-space: nowrap;
+  }
+
+  &__nav a:hover,
+  &__icon-link:hover,
+  &__logout:hover {
+    color: var(--color-primary);
+  }
+
+  &__actions {
+    justify-self: end;
+    gap: 24px;
+  }
+
+  &__icon-link {
+    position: relative;
+    display: grid;
+    justify-items: center;
+    gap: 4px;
+    border: 0;
+    background: transparent;
+    color: #111827;
+    cursor: pointer;
+    font-size: 11px;
+    font-weight: 700;
+    line-height: 1;
+  }
+
+  &__cart-count {
+    position: absolute;
+    top: -8px;
+    right: 7px;
+    display: grid;
+    place-items: center;
+    min-width: 16px;
+    height: 16px;
+    border: 0;
+    border-radius: 999px;
+    background: #8b5cf6;
+    color: #ffffff;
+    font-size: 10px;
+    font-weight: 900;
+    padding: 0 4px;
+  }
+
+  &__category-button {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    border: 0;
+    border-right: 1px solid #d9dde5;
+    background: transparent;
+    color: #111827;
+    cursor: pointer;
+    font-size: 13px;
+    font-weight: 500;
+    padding: 0;
+    text-align: left;
+    padding-right: 30px;
+  }
+
+  &__category-menu {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    z-index: 35;
+    width: min(420px, 100%);
+    background: #ffffff;
+    box-shadow: 0 18px 50px rgba(16, 24, 32, 0.14);
+
+    a {
+      display: block;
+      border-bottom: 1px solid #eef0f4;
+      color: #4b5563;
+      font-size: 16px;
+      padding: 15px 24px;
+    }
+
+    a:hover {
+      color: #8b5cf6;
+    }
+  }
+
+  &__category-menu-header {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    background: #8b5cf6;
+    color: #ffffff;
+    padding: 20px 24px;
+
+    button {
+      border: 0;
+      background: transparent;
+      color: #ffffff;
+      cursor: pointer;
+      font-size: 28px;
+      line-height: 1;
+    }
+
+    strong {
+      font-size: 16px;
+    }
+  }
+
+  &__logout {
+    justify-self: end;
+    border: 0;
+    background: transparent;
+    color: #6b7280;
+    cursor: pointer;
+    font-size: 13px;
+    font-weight: 800;
+    text-transform: uppercase;
+  }
+}
+
+@keyframes header-skeleton {
+  0% {
+    background-position: 200% 0;
+  }
+
+  100% {
+    background-position: -200% 0;
+  }
+}
+
+@media (max-width: 980px) {
+  .site-header {
+    &__top {
+      gap: 18px;
+    }
+
+    &__nav {
+      display: none;
+    }
+
+    &__category-button {
+      border-right: 0;
+    }
+  }
+}
+
+@media (max-width: 640px) {
+  .site-header {
+    &__top {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 14px;
+    }
+
+    &__search {
+      grid-column: 1 / -1;
+      grid-row: 2;
+      grid-template-columns: minmax(0, 1fr) 44px;
+      width: 100%;
+    }
+
+    &__search select {
+      display: none;
+    }
+
+    &__search-panel,
+    &__category-menu {
+      width: 100%;
+    }
+
+    &__actions {
+      gap: 16px;
+    }
+
+    &__logout {
+      display: none;
+    }
+  }
+}

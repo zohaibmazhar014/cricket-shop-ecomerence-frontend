@@ -1,0 +1,48 @@
+@use '../abstracts/variables' as *;
+
+@font-face {
+  font-family: 'Jost';
+  src: url('~/assets/fonts/jost/Jost-Regular.ttf');
+  font-weight: 400;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: 'Jost';
+  src: url('~/assets/fonts/jost/Jost-Medium.ttf');
+  font-weight: 500;
+}
+
+@font-face {
+  font-family: 'Jost';
+  src: url('~/assets/fonts/jost/Jost-Bold.ttf');
+  font-weight: 700;
+}
+
+@font-face {
+  font-family: 'Jost';
+  src: url('~/assets/fonts/jost/Jost-Black.ttf');
+  font-weight: 900;
+}
+
+@font-face {
+  font-family: 'Geist';
+  src: url('~/assets/fonts/geist/Geist-Black.ttf');
+  font-weight: 900;
+}
+
+@font-face {
+  font-family: 'Geist';
+  src: url('~/assets/fonts/geist/Geist-Bold.ttf');
+  font-weight: 700;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  min-height: 100vh;
+  background: #F4F4F4;
+  font-family: 'Jost';
+}

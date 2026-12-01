@@ -1,0 +1,8 @@
+@use '../abstracts/variables' as *;
+
+.card {
+  border: 1px solid $color-border;
+  border-radius: $radius-md;
+  background: $color-white;
+  box-shadow: $shadow-card;
+}

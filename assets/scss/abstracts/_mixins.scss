@@ -1,0 +1,15 @@
+@use 'sass:map';
+@use 'variables' as *;
+
+@mixin media($breakpoint) {
+  @if map.has-key($breakpoints, $breakpoint) {
+    @media (max-width: map.get($breakpoints, $breakpoint)) {
+      @content;
+    }
+  }
+}
+
+@mixin container($width: $container-width) {
+  width: min($width, calc(100% - 32px));
+  margin-inline: auto;
+}

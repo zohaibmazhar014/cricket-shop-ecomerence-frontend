@@ -1,0 +1,23 @@
+$color-primary: #0f7a42;
+$color-primary-dark: #07552d;
+$color-accent: #f8b400;
+$color-dark: #101820;
+$color-muted: #64748b;
+$color-light: #f7faf7;
+$color-border: #e2e8f0;
+$color-white: #ffffff;
+
+$shadow-card: 0 24px 60px rgba(16, 24, 32, 0.12);
+
+$radius-lg: 28px;
+$radius-md: 18px;
+$radius-sm: 14px;
+
+$container-width: 1180px;
+
+$breakpoints: (
+  sm: 640px,
+  md: 768px,
+  lg: 980px,
+  xl: 1180px
+);

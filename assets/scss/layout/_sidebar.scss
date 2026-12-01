@@ -1,0 +1,6 @@
+@use '../abstracts/variables' as *;
+
+.sidebar {
+  border-right: 1px solid $color-border;
+  background: $color-white;
+}

@@ -1,0 +1,10 @@
+@use '../abstracts/mixins' as *;
+
+.container {
+  @include container;
+}
+
+.grid {
+  display: grid;
+  gap: 24px;
+}

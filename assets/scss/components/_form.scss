@@ -1,0 +1,50 @@
+@use '../abstracts/variables' as *;
+
+.form-group {
+  display: grid;
+  gap: 6px;
+}
+
+.form-label{
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+}
+.form-control {
+    border: 1px solid #e0e0e0;
+    background: #fff;
+    color: #000;
+    height: 40px;
+    width: 100%;
+    border-radius: 4px;
+    font-size: 14px;
+    padding: 8px 12px;
+    outline: none;
+
+    &:hover {
+        border-color: #0D47A1;
+    }
+
+    &::placeholder {
+        color: #000;
+        opacity: 1;
+    }
+
+    &:focus {
+        border-color: #0D47A1;
+    }
+
+
+    &:-webkit-autofill,
+    &:-webkit-autofill:hover,
+    &:-webkit-autofill:focus,
+    &:-webkit-autofill:active {
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: #000;
+        transition: background-color 5000s ease-in-out 0s;
+    }
+}
+.form-textarea{
+  height: auto;
+}

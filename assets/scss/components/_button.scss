@@ -1,0 +1,48 @@
+@use '../abstracts/variables' as *;
+
+.btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  border-radius: 4px;
+
+  &.btn-sm {
+    height: 32px;
+    padding: 0 10px;
+    font-size: 12px;
+    font-weight: 600;
+    line-height: 16px;
+    border-radius: 4px;
+  }
+
+  &.btn-md {
+    height: 40px;
+    padding: 0 14px;
+    font-size: 14px;
+    font-weight: 600;
+    line-height: 20px;
+  }
+
+  &.btn-lg {
+    height: 45px;
+    padding: 0 16px;
+    font-size: 14px;
+    font-weight: 600;
+    line-height: 22px;
+  }
+}
+
+.btn-primary {
+  background: #0D47A1;
+  border: 1px solid #0D47A1;
+  color: #fff;
+}
+
+.btn-secondary {
+  background: #4CAF50;
+  border: 1px solid #4CAF50;
+  color: #fff;
+}

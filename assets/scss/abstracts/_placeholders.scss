@@ -1,0 +1,13 @@
+%card-surface {
+  border: 1px solid #e2e8f0;
+  border-radius: 18px;
+  background: #ffffff;
+  box-shadow: 0 24px 60px rgba(16, 24, 32, 0.12);
+}
+
+%button-reset {
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+  font: inherit;
+}
